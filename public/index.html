@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WS4: Express + API Demo 🔍</title>
+  </head>
+  <body style="font-family:sans-serif;padding:40px;line-height:1.6">
+    <h1>WS4: Express + API Demo 🔍</h1>
+    <p>Try searching for <b>phone</b>, <b>laptop</b> or <b>shoes</b>.</p>
+
+    <form action="/search" method="post" style="display:grid;gap:8px;max-width:400px">
+      <input type="text" name="q" placeholder="Enter search term" required />
+      <div>
+        <label><input type="radio" name="src" value="demo" checked /> Demo (DummyJSON)</label>
+        <label><input type="radio" name="src" value="github" /> GitHub Repositories</label>
+      </div>
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="result" style="margin-top:20px;"></div>
+
+    <script>
+      const renderJSON = (obj) => {
+        document.getElementById("result").innerHTML =
+          "<pre style='background:#f6f6f6;padding:12px;border-radius:8px;overflow:auto'>" +
+          JSON.stringify(obj, null, 2) +
+          "</pre>";
+      };
+
+      const paramsFromHash = () => {
+        const h = new URLSearchParams(location.hash.slice(1));
+        return { q: h.get("q"), src: h.get("src") || "demo" };
+      };
+
+      const runSearchIfAny = async () => {
+        const { q, src } =
